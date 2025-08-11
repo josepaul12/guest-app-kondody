@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, Key, Bed } from 'lucide-react';
+import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, MessageSquareShare, Bed } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 
@@ -54,8 +54,8 @@ const Footer: React.FC = () => {
             : "text-gray-500"
         }`}
       >
-        <Key className="footer-icon" />
-        <span>My Room</span>
+        <MessageSquareShare className="footer-icon" />
+        <span>Feedback</span>
       </Link>
 
       <Link

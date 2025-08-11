@@ -17,11 +17,13 @@ const HomePage: React.FC = () => {
         ? `${import.meta.env.BASE_URL}assets/${timelineId}`
         : `${import.meta.env.BASE_URL}assets/default`;
       try {
+        
         const imagePath = await getImageWithFallback(
           folder,
           'home',
           PLACEHOLDER_IMAGES.HOME
         );
+    
         setHeroImage(imagePath);
       } catch (error) {
         console.error('Error loading hero image:', error);
@@ -38,7 +40,7 @@ const HomePage: React.FC = () => {
       <div className="relative w-full h-60 md:h-80">
         <img
           src={heroImage}
-          alt="Kondody Hotels & Resorts"
+          alt="Club Mahindra Hotels & Resorts"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">

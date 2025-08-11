@@ -36,7 +36,7 @@ const MyHotelPage: React.FC = () => {
 
       {/* Hotel Details */}
       <div className="p-6">
-        <h2 className="text-2xl font-semibold">Welcome to Amber Dale</h2>
+        <h2 className="text-2xl font-semibold">Welcome to Club Mahindra Assonora Resort </h2>
         <p className="text-gray-600 mt-2 text-justify">
         A luxurious nature retreat set in the idyllic highlands, connecting the unforgettable experience of the undulating expanse of mountains, sweeping meadows, meandering green hills and the cuddling fog.
         </p>
@@ -65,15 +65,15 @@ const MyHotelPage: React.FC = () => {
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Doctor on call
+             Swimming Pool
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Safe Locker
+              Conference/Banquet
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Spa
+              Spa/Sauna
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
@@ -81,19 +81,35 @@ const MyHotelPage: React.FC = () => {
             </li>            
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Meeting
+              Air Conditioning/ Heating
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Trekking
+              Dinner Plates/ Utensils
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Travel Desk
+              Ironing Board on Request
             </li>
             <li className="flex items-center text-sm">
               <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
-              Recreation Centre
+              LCD/LED TV
+            </li>
+             <li className="flex items-center text-sm">
+              <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
+              Microwave
+            </li>
+             <li className="flex items-center text-sm">
+              <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
+              Mini-Fridge
+            </li>
+             <li className="flex items-center text-sm">
+              <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
+              Safe Locker
+            </li>
+             <li className="flex items-center text-sm">
+              <span className="w-2 h-2 bg-kondody-secondary rounded-full mr-2"></span>
+              Tea/Coffee Maker
             </li>
           </ul>
         </div>

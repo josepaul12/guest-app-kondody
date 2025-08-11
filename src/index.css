@@ -87,8 +87,7 @@
     @apply h-6 w-6 mb-1;
   }
 
-  .header {
-    @apply h-16 bg-kondody-primary text-white flex items-center justify-between px-4 fixed top-0 left-0 right-0 z-40;
+  .header { @apply h-16 bg-kondody-ternary text-primary flex items-center justify-between px-4 fixed top-0 left-0 right-0 z-40;
   }
 
   .main-content {

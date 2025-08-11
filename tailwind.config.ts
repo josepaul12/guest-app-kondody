@@ -66,6 +66,7 @@ export default {
 				kondody: {
 					primary: '#1A1F2C',
 					secondary: '#D4AF37',
+					ternary:'#ffffff',
 					accent: '#E8E8E8',
 					background: '#FFFFFF',
 					muted: '#F5F5F5',
