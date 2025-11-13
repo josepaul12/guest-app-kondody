@@ -11,6 +11,7 @@ interface ApiUrls {
   irdURL: string;
   logBookURL: string;
   gemURL: string;
+  feedbackURL: string;
 }
 
 // Get environment variables from Vite
@@ -21,6 +22,7 @@ const apiUrls: ApiUrls = {
   irdURL: import.meta.env.VITE_IRD_URL || 'https://demo.order.instio.co/api/',
   logBookURL: import.meta.env.VITE_LOGBOOK_URL || 'https://demo.logbook.instio.co/api/',
   gemURL: import.meta.env.VITE_GEM_URL || 'https://demo.gem.instio.co/api/',
+  feedbackURL: import.meta.env.VITE_FEEDBACK_URL || 'https://demo.experience.instio.co/api/',
 };
 
 // Log the current environment and API URLs in development mode

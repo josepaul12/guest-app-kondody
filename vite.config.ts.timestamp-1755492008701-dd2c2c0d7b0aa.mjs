@@ -1,0 +1,29 @@
+// vite.config.ts
+import { defineConfig } from "file:///D:/Hotelops.ai/Clients/guest-app-cm-main/guest-app-clubmahindra/node_modules/vite/dist/node/index.js";
+import react from "file:///D:/Hotelops.ai/Clients/guest-app-cm-main/guest-app-clubmahindra/node_modules/@vitejs/plugin-react-swc/index.js";
+import path from "path";
+import { componentTagger } from "file:///D:/Hotelops.ai/Clients/guest-app-cm-main/guest-app-clubmahindra/node_modules/lovable-tagger/dist/index.js";
+var __vite_injected_original_dirname = "D:\\Hotelops.ai\\Clients\\guest-app-cm-main\\guest-app-clubmahindra";
+var vite_config_default = defineConfig(({ mode }) => ({
+  base: "/kondody_hotels/",
+  server: {
+    host: "::",
+    port: 8080
+  },
+  plugins: [react(), mode === "development" && componentTagger()].filter(
+    Boolean
+  ),
+  resolve: {
+    alias: {
+      "@": path.resolve(__vite_injected_original_dirname, "./src")
+    }
+  },
+  // Explicitly set the environment mode
+  mode,
+  // Make sure environment variables are properly loaded
+  envDir: process.cwd()
+}));
+export {
+  vite_config_default as default
+};
+//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsidml0ZS5jb25maWcudHMiXSwKICAic291cmNlc0NvbnRlbnQiOiBbImNvbnN0IF9fdml0ZV9pbmplY3RlZF9vcmlnaW5hbF9kaXJuYW1lID0gXCJEOlxcXFxIb3RlbG9wcy5haVxcXFxDbGllbnRzXFxcXGd1ZXN0LWFwcC1jbS1tYWluXFxcXGd1ZXN0LWFwcC1jbHVibWFoaW5kcmFcIjtjb25zdCBfX3ZpdGVfaW5qZWN0ZWRfb3JpZ2luYWxfZmlsZW5hbWUgPSBcIkQ6XFxcXEhvdGVsb3BzLmFpXFxcXENsaWVudHNcXFxcZ3Vlc3QtYXBwLWNtLW1haW5cXFxcZ3Vlc3QtYXBwLWNsdWJtYWhpbmRyYVxcXFx2aXRlLmNvbmZpZy50c1wiO2NvbnN0IF9fdml0ZV9pbmplY3RlZF9vcmlnaW5hbF9pbXBvcnRfbWV0YV91cmwgPSBcImZpbGU6Ly8vRDovSG90ZWxvcHMuYWkvQ2xpZW50cy9ndWVzdC1hcHAtY20tbWFpbi9ndWVzdC1hcHAtY2x1Ym1haGluZHJhL3ZpdGUuY29uZmlnLnRzXCI7XHJcbmltcG9ydCB7IGRlZmluZUNvbmZpZyB9IGZyb20gXCJ2aXRlXCI7XHJcbmltcG9ydCByZWFjdCBmcm9tIFwiQHZpdGVqcy9wbHVnaW4tcmVhY3Qtc3djXCI7XHJcbmltcG9ydCBwYXRoIGZyb20gXCJwYXRoXCI7XHJcbmltcG9ydCB7IGNvbXBvbmVudFRhZ2dlciB9IGZyb20gXCJsb3ZhYmxlLXRhZ2dlclwiO1xyXG5cclxuLy8gaHR0cHM6Ly92aXRlanMuZGV2L2NvbmZpZy9cclxuZXhwb3J0IGRlZmF1bHQgZGVmaW5lQ29uZmlnKCh7IG1vZGUgfSkgPT4gKHtcclxuICBiYXNlOiBcIi9jbHViX21haGluZHJhL1wiLFxyXG4gIHNlcnZlcjoge1xyXG4gICAgaG9zdDogXCI6OlwiLFxyXG4gICAgcG9ydDogODA4MCxcclxuICB9LFxyXG4gIHBsdWdpbnM6IFtyZWFjdCgpLCBtb2RlID09PSBcImRldmVsb3BtZW50XCIgJiYgY29tcG9uZW50VGFnZ2VyKCldLmZpbHRlcihcclxuICAgIEJvb2xlYW5cclxuICApLFxyXG4gIHJlc29sdmU6IHtcclxuICAgIGFsaWFzOiB7XHJcbiAgICAgIFwiQFwiOiBwYXRoLnJlc29sdmUoX19kaXJuYW1lLCBcIi4vc3JjXCIpLFxyXG4gICAgfSxcclxuICB9LFxyXG4gIC8vIEV4cGxpY2l0bHkgc2V0IHRoZSBlbnZpcm9ubWVudCBtb2RlXHJcbiAgbW9kZSxcclxuICAvLyBNYWtlIHN1cmUgZW52aXJvbm1lbnQgdmFyaWFibGVzIGFyZSBwcm9wZXJseSBsb2FkZWRcclxuICBlbnZEaXI6IHByb2Nlc3MuY3dkKCksXHJcbn0pKTtcclxuIl0sCiAgIm1hcHBpbmdzIjogIjtBQUNBLFNBQVMsb0JBQW9CO0FBQzdCLE9BQU8sV0FBVztBQUNsQixPQUFPLFVBQVU7QUFDakIsU0FBUyx1QkFBdUI7QUFKaEMsSUFBTSxtQ0FBbUM7QUFPekMsSUFBTyxzQkFBUSxhQUFhLENBQUMsRUFBRSxLQUFLLE9BQU87QUFBQSxFQUN6QyxNQUFNO0FBQUEsRUFDTixRQUFRO0FBQUEsSUFDTixNQUFNO0FBQUEsSUFDTixNQUFNO0FBQUEsRUFDUjtBQUFBLEVBQ0EsU0FBUyxDQUFDLE1BQU0sR0FBRyxTQUFTLGlCQUFpQixnQkFBZ0IsQ0FBQyxFQUFFO0FBQUEsSUFDOUQ7QUFBQSxFQUNGO0FBQUEsRUFDQSxTQUFTO0FBQUEsSUFDUCxPQUFPO0FBQUEsTUFDTCxLQUFLLEtBQUssUUFBUSxrQ0FBVyxPQUFPO0FBQUEsSUFDdEM7QUFBQSxFQUNGO0FBQUE7QUFBQSxFQUVBO0FBQUE7QUFBQSxFQUVBLFFBQVEsUUFBUSxJQUFJO0FBQ3RCLEVBQUU7IiwKICAibmFtZXMiOiBbXQp9Cg==

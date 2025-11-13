@@ -1,7 +1,8 @@
 import React from 'react';
-import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, MessageSquareShare, Bed } from 'lucide-react';
+import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, MessageSquareShare, Bed, HandPlatter, Wrench, AlertTriangle, MessageCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
+import ServiceRequestIcon from './icons/ServiceRequestIcon';
 
 const Footer: React.FC = () => {
   const location = useLocation();
@@ -12,6 +13,18 @@ const Footer: React.FC = () => {
   return (
     <footer className="footer">
       <Link
+        to={basePath}
+        className={`footer-button ${
+          isActive(basePath)
+            ? "text-kondody-secondary"
+            : "text-gray-500"
+        }`}
+      >
+        <Home className="footer-icon" />
+        <span>Home</span>
+      </Link>
+
+      <Link
         to={`${basePath}/my-requests`}
         className={`footer-button ${
           isActive(`${basePath}/my-requests`)
@@ -19,9 +32,20 @@ const Footer: React.FC = () => {
             : "text-gray-500"
         }`}
       >
-        <MessagesSquare className="footer-icon" />
-        <span>Requests</span>
+        <ServiceRequestIcon className="footer-icon" />
+        <span>Request a service</span>
       </Link>
+      {/* <Link
+        to={`${basePath}/order`}
+        className={`footer-button ${
+          isActive(`${basePath}/order`)
+            ? "text-kondody-secondary"
+            : "text-gray-500"
+        }`}
+      >
+        <HandPlatter className="footer-icon" />
+        <span>Menu</span>
+      </Link> */}
 
       <Link
         to={`${basePath}/all-services`}
@@ -31,34 +55,25 @@ const Footer: React.FC = () => {
             : "text-gray-500"
         }`}
       >
-        <Settings className="footer-icon" />
-        <span>Services</span>
+        <AlertTriangle className="footer-icon" />
+        <span>Raise a complaint</span>
       </Link>
 
-      <Link to={basePath} className="footer-button relative">
-        <div
-          className={`absolute -top-5 p-3 rounded-full ${
-            isActive(basePath) ? "bg-kondody-secondary" : "bg-kondody-primary"
-          }`}
-        >
-          <Home className="h-6 w-6 text-white" />
-        </div>
-        <span className="mt-5 text-transparent">Home</span>
-      </Link>
+     
 
       <Link
-        to={`${basePath}/my-room`}
+        to={`${basePath}/feedback-instant`}
         className={`footer-button ${
-          isActive(`${basePath}/my-room`)
+          isActive(`${basePath}/feedback-instant`)
             ? "text-kondody-secondary"
             : "text-gray-500"
         }`}
       >
         <MessageSquareShare className="footer-icon" />
-        <span>Feedback</span>
+        <span>In Stay Feedback</span>
       </Link>
 
-      <Link
+      {/* <Link
         to={`${basePath}/my-hotel`}
         className={`footer-button ${
           isActive(`${basePath}/my-hotel`)
@@ -68,7 +83,7 @@ const Footer: React.FC = () => {
       >
         <Bed className="footer-icon" />
         <span>My Hotel</span>
-      </Link>
+      </Link> */}
     </footer>
   );
 };

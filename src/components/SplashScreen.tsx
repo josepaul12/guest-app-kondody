@@ -79,13 +79,12 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
           className="w-full h-full object-contain"
         />
       </div>
-      {/* Hotel image below the logo, full width, aspect ratio as in screenshot */}
+      {/* Hotel image below the logo, original size from server */}
       <div className="w-full flex justify-center">
         <img
           src={hotelImage}
           alt="Hotel Splash"
-          className="w-full max-w-md h-40 object-cover"
-          style={{ aspectRatio: '2.5/1' }}
+          className="object-contain"
         />
       </div>
       {/* Text section below hotel image */}

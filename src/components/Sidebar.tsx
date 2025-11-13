@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X, MessageSquare, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 
@@ -70,9 +70,20 @@ const Sidebar: React.FC = () => {
                 className="flex items-center px-6 py-3 hover:bg-gray-800"
                 onClick={toggleSidebar}
               >
+                <MessageSquare className="h-5 w-5 mr-3" />
                 My Requests
               </Link>
             </li>
+            {/* <li>
+              <Link
+                to={`${basePath}/my-orders`}
+                className="flex items-center px-6 py-3 hover:bg-gray-800"
+                onClick={toggleSidebar}
+              >
+                <ShoppingCart className="h-5 w-5 mr-3" />
+                My Orders
+              </Link>
+            </li> */}
           </ul>
         </nav>
 

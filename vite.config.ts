@@ -6,10 +6,14 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: "/club_mahindra/",
+  base: "/kondody_hotels/",
   server: {
     host: "::",
     port: 8080,
+  },
+  build: {
+    outDir: "dist", // Use a different output directory
+    emptyOutDir: true,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(
     Boolean

@@ -6,13 +6,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HashRouter, Routes, Route } from "react-router-dom";
 import { AppProvider } from "./contexts/AppContext";
 import HomePage from "./pages/HomePage";
-import MyRoomPage from "./pages/MyRoomPage";
 import NotFound from "./pages/NotFound";
 import MainLayout from "./components/layouts/MainLayout";
-import AllServicesPage from './pages/AllServicesPage';
+import ComplaintsPage from './pages/ComplaintsPage';
 import GroupDetailsPage from './pages/GroupDetailsPage';
 import ElementDetailsPage from './pages/ElementDetailsPage';
-import MyRequests from "./pages/MyRequests";
+import RequestAService from "./pages/RequestAService";
 import AllActivitiesPage from './pages/AllActivitiesPage';
 import ActivityDetailsPage from './pages/ActivityDetailsPage';
 import AllFacilities from './pages/AllFacilities';
@@ -20,6 +19,13 @@ import FacilityDetailsPage from './pages/FacilityDetailsPage';
 import ErrorPage from "./pages/ErrorPage";
 import MyHotelPage from "./pages/MyHotelPage";
 import ProfilePage from "./pages/ProfilePage";
+import FeedbackInstant from "./pages/FeedbackInstant";
+import Order from "./pages/Order";
+import Items from "./pages/Items";
+import Item1 from "./pages/Item1";
+import CartPage from "./pages/CartPage";
+import MyOrders from "./pages/MyOrders";
+import OrderDetails from "./pages/OrderDetails";
 import { LoaderProvider, useLoader } from './components/LoaderContext';
 import Loader from './components/Loader';
 import CheckedOut from "./pages/CheckedOut";
@@ -45,10 +51,9 @@ const AppContent = () => {
                 }
               >
                 <Route index element={<HomePage />} />
-                <Route path="my-room" element={<MyRoomPage />} />
                 <Route path="my-hotel" element={<MyHotelPage />} />
-                <Route path="all-services" element={<AllServicesPage />} />
-                <Route path="my-requests" element={<MyRequests />} />
+                <Route path="all-services" element={<ComplaintsPage />} />
+                <Route path="my-requests" element={<RequestAService />} />
                 <Route path="activities" element={<AllActivitiesPage />} />
                 <Route
                   path="activities/:id"
@@ -64,6 +69,13 @@ const AppContent = () => {
                   path="facilities/:id"
                   element={<FacilityDetailsPage />}
                 />
+                <Route path="feedback-instant" element={<FeedbackInstant />} />
+                <Route path="order" element={<Order />} />
+                <Route path="category/:categoryId" element={<Items />} />
+                <Route path="item1/:categoryId" element={<Item1 />} />
+                <Route path="cart" element={<CartPage />} />
+                <Route path="my-orders" element={<MyOrders />} />
+                <Route path="order-details/:orderId" element={<OrderDetails />} />
 
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

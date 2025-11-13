@@ -15,7 +15,12 @@ type AppContextType = {
   companyId: string | null;
   siteId: string | null;
   subReId: string | null;
+  cart: { [key: string]: number };
+  cartItemCount: number;
   toggleSidebar: () => void;
+  addToCart: (itemId: string) => void;
+  removeFromCart: (itemId: string) => void;
+  clearCart: () => void;
 };
 
 function getDefaultState(overrides?: Partial<AppContextType>): AppContextType {
@@ -31,7 +36,12 @@ function getDefaultState(overrides?: Partial<AppContextType>): AppContextType {
     companyId: null,
     siteId: null,
     subReId: null,
+    cart: {},
+    cartItemCount: 0,
     toggleSidebar: () => {},
+    addToCart: () => {},
+    removeFromCart: () => {},
+    clearCart: () => {},
     ...overrides,
   };
 }
@@ -209,11 +219,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setState((prev) => ({ ...prev, isSidebarOpen: !prev.isSidebarOpen }));
   };
 
+  const addToCart = (itemId: string) => {
+    setState((prev) => {
+      const newCart = { ...prev.cart };
+      newCart[itemId] = (newCart[itemId] || 0) + 1;
+      const cartItemCount = Object.values(newCart).reduce((sum, count) => sum + count, 0);
+      return { ...prev, cart: newCart, cartItemCount };
+    });
+  };
+
+  const removeFromCart = (itemId: string) => {
+    setState((prev) => {
+      const newCart = { ...prev.cart };
+      if (newCart[itemId] > 1) {
+        newCart[itemId] -= 1;
+      } else {
+        delete newCart[itemId];
+      }
+      const cartItemCount = Object.values(newCart).reduce((sum, count) => sum + count, 0);
+      return { ...prev, cart: newCart, cartItemCount };
+    });
+  };
+
+  const clearCart = () => {
+    setState((prev) => ({ ...prev, cart: {}, cartItemCount: 0 }));
+  };
+
   return (
     <AppContext.Provider
       value={{
         ...state,
         toggleSidebar,
+        addToCart,
+        removeFromCart,
+        clearCart,
       }}
     >
       {children}

@@ -36,9 +36,9 @@ const UpcomingActivitiesSection: React.FC = () => {
   if (activities.length === 0) return null;
 
   return (
-    <div>
-      <div className="flex justify-between items-center ">
-        <h3 className="text-lg font-semibold">Activities</h3>
+    <div className="p-2">
+      <div className="flex justify-between items-center mb-3">
+        <h2 className="text-xl font-semibold">Activities</h2>
         <button
           className="text-primary-600 hover:underline text-sm font-medium"
           onClick={() => {
@@ -50,11 +50,11 @@ const UpcomingActivitiesSection: React.FC = () => {
           View all &gt;
         </button>
       </div>
-      <ul className="mt-2">
-        {activities.slice(0, 3).map((activity) => (
-          <li
+      <div className="flex space-x-4 overflow-x-auto pb-2">
+        {activities.slice(0, 6).map((activity) => (
+          <div
             key={activity.id}
-            className="flex items-center gap-2 cursor-pointer hover:bg-gray-100 rounded p-1"
+            className="relative min-w-[160px] h-28 rounded overflow-hidden shadow bg-white cursor-pointer"
             onClick={() => {
               if (timelineId && reservationId && crmId) {
                 navigate(
@@ -69,20 +69,20 @@ const UpcomingActivitiesSection: React.FC = () => {
                   ? ApiService.logBook.getActivityImageUrl(activity.bannerImg)
                   : `${import.meta.env.BASE_URL}assets/images/placeholder.svg`
               }
-              alt={"image"}
-              width={80}
-              height={80}
+              alt={activity.name}
+              className="w-full h-full object-cover"
             />
-            <div className="flex flex-col">
-              <span>{activity.name}</span>
-              <span className="text-xs text-gray-500">
-                {activity.occurrence}
-              </span>
+            <div className="absolute bottom-2 left-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+              {activity.name}
             </div>
-            {/* Placeholder for time/location */}
-          </li>
-        ))}
-      </ul>
+            {activity.occurrence && (
+              <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded">
+                {activity.occurrence}
+              </div>
+            )}
+          </div>
+        ))} 
+      </div>
     </div>
   );
 };

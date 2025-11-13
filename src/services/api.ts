@@ -95,6 +95,67 @@ export const ApiService = {
       });
       return response.json();
     }),
+    submitFeedback: async (payload: any) => withLoader(async () => {
+      const url = `${apiUrls.feedbackURL}in-stay-feedback`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      return response.json();
+    }),
+    placeOrder: async (payload: any) => withLoader(async () => {
+      const url = `${apiUrls.irdURL}orders`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      return response.json();
+    }),
+    searchOrders: async (payload: any) => withLoader(async () => {
+      const url = `${apiUrls.irdURL}orders/search`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      return response.json();
+    }),
+    getOrderById: async (orderId: string) => withLoader(async () => {
+      const url = `${apiUrls.irdURL}orders/${orderId}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      return response.json();
+    }),
+    getMenuCategories: async (companyId: string, siteId: string) => withLoader(async () => {
+      const url = `${apiUrls.irdURL}category?companyId=${companyId}&siteId=${siteId}`;
+      const response = await fetch(url, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      return response.json();
+    }),
+    getMenuItems: async (companyId: string, siteId: string, categoryId: string) => withLoader(async () => {
+      const url = `${apiUrls.irdURL}items?companyId=${companyId}&siteId=${siteId}&categoryId=${categoryId}`;
+      const response = await fetch(url, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      return response.json();
+    }),
   },
   
   // Property Management System related API calls
