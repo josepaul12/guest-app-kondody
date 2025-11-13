@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, MessageSquareShare, Bed, HandPlatter, Wrench, AlertTriangle, MessageCircle } from 'lucide-react';
+import { Home, Coffee, Map, Bell, UserCircle, MessagesSquare, Settings, Bed, HandPlatter, Wrench, AlertTriangle, MessageCircle } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAppContext } from '../contexts/AppContext';
 import ServiceRequestIcon from './icons/ServiceRequestIcon';
@@ -58,32 +58,6 @@ const Footer: React.FC = () => {
         <Bed className="footer-icon" />
         <span>My hotel</span>
       </Link>
-
-     
-
-      <Link
-        to={`${basePath}/feedback-instant`}
-        className={`footer-button ${
-          isActive(`${basePath}/feedback-instant`)
-            ? "text-kondody-secondary"
-            : "text-gray-500"
-        }`}
-      >
-        <MessageSquareShare className="footer-icon" />
-        <span>In Stay Feedback</span>
-      </Link>
-
-      {/* <Link
-        to={`${basePath}/my-hotel`}
-        className={`footer-button ${
-          isActive(`${basePath}/my-hotel`)
-            ? "text-kondody-secondary"
-            : "text-gray-500"
-        }`}
-      >
-        <Bed className="footer-icon" />
-        <span>My Hotel</span>
-      </Link> */}
     </footer>
   );
 };

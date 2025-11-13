@@ -4,6 +4,7 @@ import { PLACEHOLDER_IMAGES, getImageWithFallback, getContentWithFallback, DEFAU
 import UpcomingActivitiesSection from './UpcomingActivitiesSection';
 import FacilitesSection from './FacilitesSection';
 import AreaAttractionsSection from './AreaAttractionsSection';
+import ServicesSection from './ServicesSection';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 
@@ -231,6 +232,11 @@ const HomePage: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Services Section */}
+      <div className="p-3">
+        <ServicesSection />
       </div>
     </div>
   );
