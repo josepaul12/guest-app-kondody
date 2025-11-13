@@ -3,6 +3,7 @@ import { useAppContext } from '../contexts/AppContext';
 import { PLACEHOLDER_IMAGES, getImageWithFallback, getContentWithFallback, DEFAULT_HOTEL_CONTENT } from '../utils/paramUtils';
 import UpcomingActivitiesSection from './UpcomingActivitiesSection';
 import FacilitesSection from './FacilitesSection';
+import AreaAttractionsSection from './AreaAttractionsSection';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 
@@ -13,6 +14,8 @@ const HomePage: React.FC = () => {
   const [foodImage, setFoodImage] = useState(PLACEHOLDER_IMAGES.FOOD);
   const [hotelImage, setHotelImage] = useState(PLACEHOLDER_IMAGES.ROOM);
   const [hotelContent, setHotelContent] = useState(DEFAULT_HOTEL_CONTENT);
+  const [exploreHeading, setExploreHeading] = useState('Explore the best of Goa');
+  const [exploreContent, setExploreContent] = useState('Welcome to Club Mahindra Assonora. Our resorts offer breath-taking destinations and exceptional experiences. It wouldn\'t be a Club Mahindra vacation without a little fun and adventure. We\'ve managed to be epic and relaxing holidays for our guests.');
 
   useEffect(() => {
     const loadHeroImage = async () => {
@@ -81,11 +84,33 @@ const HomePage: React.FC = () => {
         setHotelContent(DEFAULT_HOTEL_CONTENT);
       }
     };
+
+    const loadExploreContent = async () => {
+      const folder = timelineId
+        ? `${import.meta.env.BASE_URL}assets/${timelineId}`
+        : `${import.meta.env.BASE_URL}assets/default`;
+      try {
+        const response = await fetch(`${folder}/explore.txt`);
+        if (response.ok) {
+          const text = await response.text();
+          const lines = text.split('\n').filter(line => line.trim() !== '');
+          if (lines.length >= 1) {
+            setExploreHeading(lines[0].trim());
+          }
+          if (lines.length >= 2) {
+            setExploreContent(lines[1].trim());
+          }
+        }
+      } catch (error) {
+        console.error('Error loading explore content:', error);
+      }
+    };
     
     loadHeroImage();
     loadFoodImage();
     loadHotelImage();
     loadHotelContent();
+    loadExploreContent();
   }, [timelineId, crmId, navigate]);
 
   return (
@@ -119,6 +144,24 @@ const HomePage: React.FC = () => {
       </div>
       <div className="p-3 ">
         <FacilitesSection />
+      </div>
+
+      {/* Explore Section */}
+      <div className="p-4 bg-gray-50">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            {exploreHeading}
+          </h2>
+          <div className="w-10% h-1 bg-orange-500 mx-auto mb-3 rounded-full"></div>
+          <p className="text-sm text-gray-600 leading-relaxed">
+            {exploreContent}
+          </p>
+        </div>
+      </div>
+
+      {/* Area Attractions Section */}
+      <div className="p-3">
+        <AreaAttractionsSection />
       </div>
 
       {/* Upsell Section */}

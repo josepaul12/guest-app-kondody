@@ -25,9 +25,9 @@ const Footer: React.FC = () => {
       </Link>
 
       <Link
-        to={`${basePath}/my-requests`}
+        to={`${basePath}/request-a-service`}
         className={`footer-button ${
-          isActive(`${basePath}/my-requests`)
+          isActive(`${basePath}/request-a-service`)
             ? "text-kondody-secondary"
             : "text-gray-500"
         }`}
@@ -48,15 +48,15 @@ const Footer: React.FC = () => {
       </Link> */}
 
       <Link
-        to={`${basePath}/all-services`}
+        to={`${basePath}/my-hotel`}
         className={`footer-button ${
-          isActive(`${basePath}/all-services`)
+          isActive(`${basePath}/my-hotel`)
             ? "text-kondody-secondary"
             : "text-gray-500"
         }`}
       >
-        <AlertTriangle className="footer-icon" />
-        <span>Raise a complaint</span>
+        <Bed className="footer-icon" />
+        <span>My hotel</span>
       </Link>
 
      

@@ -12,8 +12,11 @@ import ComplaintsPage from './pages/ComplaintsPage';
 import GroupDetailsPage from './pages/GroupDetailsPage';
 import ElementDetailsPage from './pages/ElementDetailsPage';
 import RequestAService from "./pages/RequestAService";
+import MyRequests from "./pages/MyRequests";
 import AllActivitiesPage from './pages/AllActivitiesPage';
+import AreaAttractions from './pages/AreaAttractions';
 import ActivityDetailsPage from './pages/ActivityDetailsPage';
+import AttractionDetailsPage from './pages/AttractionDetailsPage';
 import AllFacilities from './pages/AllFacilities';
 import FacilityDetailsPage from './pages/FacilityDetailsPage';
 import ErrorPage from "./pages/ErrorPage";
@@ -53,11 +56,17 @@ const AppContent = () => {
                 <Route index element={<HomePage />} />
                 <Route path="my-hotel" element={<MyHotelPage />} />
                 <Route path="all-services" element={<ComplaintsPage />} />
-                <Route path="my-requests" element={<RequestAService />} />
+                <Route path="my-requests" element={<MyRequests />} />
+                <Route path="request-a-service" element={<RequestAService />} />
                 <Route path="activities" element={<AllActivitiesPage />} />
+                <Route path="area-attractions" element={<AreaAttractions />} />
                 <Route
                   path="activities/:id"
                   element={<ActivityDetailsPage />}
+                />
+                <Route
+                  path="attractions/:attractionName"
+                  element={<AttractionDetailsPage />}
                 />
                 <Route path="groupDetails/:id" element={<GroupDetailsPage />} />
                 <Route
