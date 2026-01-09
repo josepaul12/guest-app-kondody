@@ -156,6 +156,15 @@ export const ApiService = {
       });
       return response.json();
     }),
+    searchServices: async (companyId: string, siteId: string, query: string) => withLoader(async () => {
+      const url = `${apiUrls.woUrl}wo-attributes/search?companyId=${companyId}&siteId=${siteId}&search=${encodeURIComponent(query)}`;
+      const response = await fetch(url, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      return response.json();
+    }),
   },
   
   // Property Management System related API calls
